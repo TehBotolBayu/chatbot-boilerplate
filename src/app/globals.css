@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --background: #001548;
+  --foreground: #f3f0ff;
+  --primary: #011b5d  ;
+  --primaryDark: #f3f0ff;
+  --primarylight: #294485;
+  --card: #143D76;
+  --primary-foreground: #3152a0;
+  --faded: #c52595;
+  --secondary: #c5256d;
+  --secondary-dark: #87f2f8;
+  --destructive: #aac525;
+  --tertiary: #9225c5;
+  --chatbg: #000c2b;
+}
+
+*{
+  /* border: none;
+  outline: none; */ 
+}
+
+@theme inline {
+  --color-primaryDark: var(--primaryDark);
+  --color-chatbg: var(--chatbg);
+  --color-destructive: var(--destructive);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primarylight: var(--primarylight);
+  --color-secondary: var(--secondary);
+  --color-aasd:  var(--background);
+  --color-card: var(--card);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-chat-bubble-user: var(--primary);
+  --color-chat-bubble-ai: var(--chat-bubble-ai);
+  --color-primary-input: var(--primary-input);
+  --color-faded: var(--faded);
+  --color-upload-border: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-chat-bubble-ai: var(--primary);
+  --color-chat-bubble-user: var(--primarylight);
+  --color-tertiary: var(--tertiary);
+}
+
+.border {
+  border: 1px solid var(--primary);
+}
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.background-noise::before {
+    content: "";
+    background-color: transparent;
+    background-image: url("/assets/noise.svg");
+    background-repeat: repeat;
+    background-size: auto;
+    /* background-position: center; */
+    opacity: 1; 
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.aasd{
+  background: var(--background);
+}
+
+.background-noise {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  @apply bg-gradient-to-b from-background to-secondary;
+}
+
+.blurglass {
+  /* From https://css.glass */
+background: rgba(255, 255, 255, 0.18);
+border-radius: 16px;
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border: 1px solid rgba(255, 255, 255, 0.33);
+}
+
+.markdown ul {
+  list-style-type: disc;
+}
+
+.markdown ol {
+  list-style-type: decimal;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 0;         /* remove browser margin */
+  padding-left: 1.5em;  /* control indentation */
+}
+
+.markdown li {
+  margin: 0;         /* reset li margin */
+  padding: 0;        /* reset li padding */
+  line-height: 1.5;  /* improve readability */
+}
+
+/* globals.css */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+button {
+  cursor: pointer;
+}
